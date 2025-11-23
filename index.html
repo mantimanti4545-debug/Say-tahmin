@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Sayı Tahmin Oyunu</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+        input {
+            padding: 5px;
+            font-size: 16px;
+        }
+        button {
+            padding: 5px 10px;
+            font-size: 16px;
+        }
+        #message {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>Sayı Tahmin Oyunu</h1>
+    <p>1 ile 10 arasında bir sayı tahmin edin:</p>
+    <input type="number" id="guess" min="1" max="10">
+    <button onclick="checkGuess()">Tahmin Et</button>
+    <div id="message"></div>
+
+    <script>
+        const randomNumber = Math.floor(Math.random() * 10) + 1;
+
+        function checkGuess() {
+            const userGuess = Number(document.getElementById('guess').value);
+            const message = document.getElementById('message');
+
+            if(userGuess === randomNumber) {
+                message.textContent = "Tebrikler! Doğru tahmin.";
+                message.style.color = "green";
+            } else if(userGuess < randomNumber) {
+                message.textContent = "Çok düşük, tekrar deneyin.";
+                message.style.color = "red";
+            } else if(userGuess > randomNumber) {
+                message.textContent = "Çok yüksek, tekrar deneyin.";
+                message.style.color = "red";
+            }
+        }
+    </script>
+</body>
+</html>
